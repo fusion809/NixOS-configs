@@ -17,6 +17,7 @@ with pkgs;
   opencode
   pinta
   unstable.wayvnc
+  unstable.vscode
   vscode
   ###############################################################
   # Assorted packages
