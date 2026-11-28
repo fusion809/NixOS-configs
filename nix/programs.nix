@@ -11,6 +11,12 @@ let
 
 in
 {
+  # Provide OpenSSL to dynamically linked applications that expect libraries
+  # in the traditional system locations (for example, VS Code extensions).
+  nix-ld = {
+    enable = true;
+    libraries = [ pkgs.openssl_3_6 ];
+  };
   appimage = {
     enable = true;
     binfmt = true;
