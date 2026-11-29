@@ -3,12 +3,12 @@
 {
   inputs = {
     home-manager = {
-      url = "git+https://github.com/nix-community/home-manager.git?ref=release-26.05";
+      url = "git+https://github.com/nix-community/home-manager.git?ref=release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # nixpkgs
     nixpkgs-oldstable.url = "git+https://github.com/NixOS/nixpkgs.git?ref=nixos-25.05";
-    nixpkgs.url = "git+https://github.com/NixOS/nixpkgs.git?ref=nixos-26.05";
+    nixpkgs.url = "git+https://github.com/NixOS/nixpkgs.git?ref=nixos-26.11";
     nixpkgs-unstable.url = "git+https://github.com/NixOS/nixpkgs.git?ref=nixos-unstable";
     nixpkgs-master.url = "git+https://github.com/NixOS/nixpkgs.git?ref=master";
     nixpkgs-pr.url = "git+https://github.com/NixOS/nixpkgs.git?rev=8a62462a67c9c30b311da868e0c66935a8a1ed09";
@@ -18,7 +18,7 @@
       flake = false;
     };
     nixvim = {
-      url = "git+https://github.com/nix-community/nixvim.git?ref=nixos-26.05";
+      url = "git+https://github.com/nix-community/nixvim.git?ref=nixos-26.11";
       # If using a stable channel you can use `url = "github:nix-community/nixvim/nixos-<version>"`
     };
     hy3 = {

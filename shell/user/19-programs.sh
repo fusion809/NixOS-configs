@@ -207,3 +207,7 @@ function from_tpl {
 	# Remove the master playlist file
 	rm -f "$input"
 }
+
+function gif2mp4 {
+	ffmpeg -i "$1" -movflags faststart -pix_fmt yuv420p "${1/.gif/.mp4}"
+}
