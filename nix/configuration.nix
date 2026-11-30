@@ -24,7 +24,7 @@
   # $ nix search wget
   environment.systemPackages =
     import ./packages.nix { inherit pkgs inputs; }
-    ++ [ pkgs.openssl_3_6.out ];
+    ++ [ pkgs.openssl.out ];
 
   fonts = import ./fonts.nix { inherit pkgs; };
   hardware = import ./hardware.nix { };
@@ -102,7 +102,7 @@
   environment.sessionVariables = {
     # Some applications load OpenSSL dynamically instead of linking to it.
     # Make the OpenSSL 3 shared libraries discoverable by those processes.
-    LD_LIBRARY_PATH = "${pkgs.openssl_3_6.out}/lib";
+    LD_LIBRARY_PATH = "${pkgs.openssl.out}/lib";
     QT_PLUGIN_PATH = [
       "/run/current-system/sw/lib/qt-6/plugins"
       "/run/current-system/sw/lib/plugins"

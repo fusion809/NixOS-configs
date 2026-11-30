@@ -3,7 +3,8 @@
 {
   inputs = {
     home-manager = {
-      url = "git+https://github.com/nix-community/home-manager.git?ref=release-26.11";
+      # Home Manager has not cut a release-26.11 branch yet.
+      url = "git+https://github.com/nix-community/home-manager.git?ref=master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # nixpkgs
@@ -18,7 +19,8 @@
       flake = false;
     };
     nixvim = {
-      url = "git+https://github.com/nix-community/nixvim.git?ref=nixos-26.11";
+      # Nixvim has not cut a nixos-26.11 branch yet.
+      url = "git+https://github.com/nix-community/nixvim.git?ref=main";
       # If using a stable channel you can use `url = "github:nix-community/nixvim/nixos-<version>"`
     };
     hy3 = {

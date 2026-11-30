@@ -13,6 +13,8 @@
       "openssl-1.1.1w"
       "qtwebengine-5.15.19"
       "electron-40.10.5"
+      # Required by the currently packaged Zotero release.
+      "firefox-esr-140-bin-unwrapped-140.17.0esr"
       #"electron-37.10.3" "electron-38.8.4"
     ];
     packageOverrides = pkgs: {

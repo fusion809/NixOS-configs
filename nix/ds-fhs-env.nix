@@ -1,4 +1,7 @@
-{ pkgs ? import <nixpkgs> { } }:
+{
+  pkgs ? import <nixpkgs> { },
+  x11Pkgs ? pkgs,
+}:
 
 pkgs.buildFHSEnv {
   name = "ds-fhs-env";
@@ -6,7 +9,40 @@ pkgs.buildFHSEnv {
   # -----------------------------------------------------------------
   # Packages that will be present inside the sandbox
   # -----------------------------------------------------------------
-  targetPkgs = pkgs:
+  targetPkgs =
+    pkgs:
+    let
+      # DSV itself requires the 25.05 package set for Qt 5.  Its X11 package
+      # set is deprecated, so take these ABI-compatible runtime libraries from
+      # the current package set instead.
+      x = {
+        x11 = x11Pkgs.libx11;
+        xext = x11Pkgs.libxext;
+        xrender = x11Pkgs.libxrender;
+        xtst = x11Pkgs.libxtst;
+        xi = x11Pkgs.libxi;
+        xmu = x11Pkgs.libxmu;
+        xpm = x11Pkgs.libxpm;
+        xau = x11Pkgs.libxau;
+        xdmcp = x11Pkgs.libxdmcp;
+        xfixes = x11Pkgs.libxfixes;
+        xdamage = x11Pkgs.libxdamage;
+        xinerama = x11Pkgs.libxinerama;
+        xxf86vm = x11Pkgs.libxxf86vm;
+        sm = x11Pkgs.libsm;
+        ice = x11Pkgs.libice;
+        xrandr = x11Pkgs.libxrandr;
+        xcursor = x11Pkgs.libxcursor;
+        xcomposite = x11Pkgs.libxcomposite;
+        xcb = x11Pkgs.libxcb;
+        xcb-util = x11Pkgs."libxcb-util";
+        xcb-image = x11Pkgs."libxcb-image";
+        xcb-keysyms = x11Pkgs."libxcb-keysyms";
+        xcb-render-util = x11Pkgs."libxcb-render-util";
+        xcb-wm = x11Pkgs."libxcb-wm";
+        xshmfence = x11Pkgs.libxshmfence;
+      };
+    in
     with pkgs; [
       # Core utilities
       glibc
@@ -23,30 +59,30 @@ pkgs.buildFHSEnv {
       bash
 
       # X11 & graphics libraries
-      xorg.libX11
-      xorg.libXext
-      xorg.libXrender
-      xorg.libXtst
-      xorg.libXi
-      xorg.libXmu
-      xorg.libXpm
-      xorg.libXau
-      xorg.libXdmcp
-      xorg.libXfixes
-      xorg.libXdamage
-      xorg.libXinerama
-      xorg.libXxf86vm
-      xorg.libSM
-      xorg.libICE
-      xorg.libXrandr
-      xorg.libXcursor
-      xorg.libXcomposite
-      xorg.libxcb
-      xorg.xcbutil
-      xorg.xcbutilimage
-      xorg.xcbutilkeysyms
-      xorg.xcbutilrenderutil
-      xorg.xcbutilwm
+      x.x11
+      x.xext
+      x.xrender
+      x.xtst
+      x.xi
+      x.xmu
+      x.xpm
+      x.xau
+      x.xdmcp
+      x.xfixes
+      x.xdamage
+      x.xinerama
+      x.xxf86vm
+      x.sm
+      x.ice
+      x.xrandr
+      x.xcursor
+      x.xcomposite
+      x.xcb
+      x.xcb-util
+      x.xcb-image
+      x.xcb-keysyms
+      x.xcb-render-util
+      x.xcb-wm
 
       # OpenGL and GPU acceleration
       libglvnd
@@ -58,10 +94,10 @@ pkgs.buildFHSEnv {
       qt5.qtx11extras
       qt5.qtwebengine # Explicitly add WebEngine
       # libglvnd-glx  # removed – not a separate package in nixpkgs
-      xorg.libxshmfence
-      xorg.libXrandr
-      xorg.libXrender
-      xorg.libXfixes
+      x.xshmfence
+      x.xrandr
+      x.xrender
+      x.xfixes
 
       # Basic libraries
       glib
@@ -140,11 +176,13 @@ pkgs.buildFHSEnv {
   # -----------------------------------------------------------------
   # Environment that will be sourced when you enter the sandbox
   # -----------------------------------------------------------------
-  extraMounts = [{
-    source = "/dev/dri";
-    target = "/dev/dri";
-    isReadOnly = false;
-  }];
+  extraMounts = [
+    {
+      source = "/dev/dri";
+      target = "/dev/dri";
+      isReadOnly = false;
+    }
+  ];
 
   profile = ''
     # Prioritize bundled libraries (Qt, etc.) over system ones to avoid ABI conflicts

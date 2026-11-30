@@ -21,6 +21,17 @@
   gtk3,
   libdrm,
   libGL,
+  libx11,
+  libxcomposite,
+  libxcursor,
+  libxdamage,
+  libxext,
+  libxfixes,
+  libxi,
+  libxrandr,
+  libxrender,
+  libxscrnsaver,
+  libxtst,
   libxcb,
   libxkbcommon,
   mesa,
@@ -28,7 +39,6 @@
   nss,
   pango,
   udev,
-  xorg,
   zlib,
 }:
 
@@ -72,17 +82,17 @@ stdenv.mkDerivation rec {
     pango
     stdenv.cc.cc.lib
     udev
-    xorg.libX11
-    xorg.libXcomposite
-    xorg.libXcursor
-    xorg.libXdamage
-    xorg.libXext
-    xorg.libXfixes
-    xorg.libXi
-    xorg.libXrandr
-    xorg.libXrender
-    xorg.libXScrnSaver
-    xorg.libXtst
+    libx11
+    libxcomposite
+    libxcursor
+    libxdamage
+    libxext
+    libxfixes
+    libxi
+    libxrandr
+    libxrender
+    libxscrnsaver
+    libxtst
     zlib
   ];
 

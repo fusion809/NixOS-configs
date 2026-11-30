@@ -120,6 +120,19 @@ in rec {
       sed -i 's/#include <drm\/drm_atomic.h>/#include <linux\/version.h>\n#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)\n#define drm_atomic_state drm_atomic_commit\n#endif\n#include <drm\/drm_atomic.h>/' kernel/conftest.sh || true
       sed -i 's/#include <drm\/drm_modeset_helper_vtables.h>/#include <linux\/version.h>\n#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 2, 0)\n#define drm_atomic_state drm_atomic_commit\n#endif\n#include <drm\/drm_modeset_helper_vtables.h>/' kernel/conftest.sh || true
     '';
+
+    # Linux 7.3+ generates a per-module signing certificate (<name>.ko.cer)
+    # for every signed kernel module. The NixOS linux-modules combiner script
+    # (postBuild in pkgs/os-specific/linux/kernel/generic.nix) rewrites
+    # modules.dep to expect .ko.cer files alongside every out-of-tree .ko,
+    # then cats them together. The proprietary NVIDIA driver is not built
+    # through the kernel signing pipeline so no .cer files are produced.
+    # Create empty stubs here so the combiner cat succeeds.
+    postInstall = ''
+      for ko in $bin/lib/modules/*/misc/nvidia*.ko; do
+        touch "''${ko%.ko}.ko.cer"
+      done
+    '';
   };
 
   latest = selectHighestVersion production (generic {

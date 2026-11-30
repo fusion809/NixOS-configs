@@ -52,8 +52,8 @@ let
       xz.dev
       icu
       icu.dev
-      xorg.libX11
-      xorg.libX11.dev
+      libx11
+      libx11.dev
     ];
 
   r-fhs = pkgs.buildFHSEnv {

@@ -7,15 +7,7 @@
       pkgs = self;
       inherit (pkgs) lib;
       forkNixpkgsPath = ../nixpkgs;
-      callPackage = lib.callPackageWith (
-        pkgs
-        // builtins.removeAttrs pkgs.xorg [
-          "callPackage"
-          "newScope"
-          "overrideScope"
-          "packages"
-        ]
-      );
+      callPackage = pkgs.callPackage;
 
       myLib = import ./lib.nix { inherit username; };
       inherit (myLib) homeDir;

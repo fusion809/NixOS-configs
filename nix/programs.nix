@@ -15,7 +15,7 @@ in
   # in the traditional system locations (for example, VS Code extensions).
   nix-ld = {
     enable = true;
-    libraries = [ pkgs.openssl_3_6 ];
+    libraries = [ pkgs.openssl ];
   };
   appimage = {
     enable = true;

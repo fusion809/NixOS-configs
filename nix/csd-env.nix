@@ -1,10 +1,12 @@
-{ pkgs ? import <nixpkgs> { } }:
+{
+  pkgs ? import <nixpkgs> { },
+}:
 
 pkgs.buildFHSEnv {
   name = "csd-env";
 
-  targetPkgs = pkgs:
-    with pkgs; [
+  targetPkgs =
+    pkgs: with pkgs; [
       # Core
       glibc
       glib
@@ -16,26 +18,26 @@ pkgs.buildFHSEnv {
       strace
 
       # X11 / GUI
-      xorg.libX11
-      xorg.libXext
-      xorg.libXrender
-      xorg.libXtst
-      xorg.libXi
-      xorg.libxcb
+      libx11
+      libxext
+      libxrender
+      libxtst
+      libxi
+      libxcb
 
       # More X11 libs for Mercury
-      xorg.libXcomposite
-      xorg.libXcursor
-      xorg.libXdamage
-      xorg.libXfixes
-      xorg.libXrandr
-      xorg.libXinerama
+      libxcomposite
+      libxcursor
+      libxdamage
+      libxfixes
+      libxrandr
+      libxinerama
 
       # Missing lib in steam-run
-      xorg.xcbutilwm # provides libxcb-icccm.so.4
-      xorg.xcbutilimage
-      xorg.xcbutilkeysyms
-      xorg.xcbutilrenderutil
+      libxcb-wm # provides libxcb-icccm.so.4
+      libxcb-image
+      libxcb-keysyms
+      libxcb-render-util
 
       # Common UI libs
       freetype
@@ -59,12 +61,12 @@ pkgs.buildFHSEnv {
       zstd
       libdrm
       libudev0-shim
-      xorg.libxshmfence
+      libxshmfence
       libgbm
-      xorg.libxkbfile
+      libxkbfile
       krb5
       keyutils
-      xorg.xcbutilcursor
+      libxcb-cursor
 
       # Fonts
       dejavu_fonts

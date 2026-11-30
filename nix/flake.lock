@@ -120,16 +120,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795325060,
-        "narHash": "sha256-XYoMPsqRFZ6jOaYI1KAAu8fzqif4tkCX8mhEKrViDXQ=",
-        "ref": "release-26.05",
-        "rev": "6480d7d8533b88c78cc6dcda395ab89cd546e450",
-        "revCount": 6846,
+        "lastModified": 1795827905,
+        "narHash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ=",
+        "ref": "master",
+        "rev": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
+        "revCount": 7646,
         "type": "git",
         "url": "https://github.com/nix-community/home-manager.git"
       },
       "original": {
-        "ref": "release-26.05",
+        "ref": "master",
         "type": "git",
         "url": "https://github.com/nix-community/home-manager.git"
       }
@@ -523,11 +523,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1795859601,
-        "narHash": "sha256-RgdZatNstz+sPWuJeLQNh6iTr+w5IDDZT+dER5dzQck=",
+        "lastModified": 1795996900,
+        "narHash": "sha256-HLxpXwCRZNY5UHI1e5M+FhrvAUGnIDWD20m3WvINZJc=",
         "ref": "master",
-        "rev": "f6039bc61aebd5d0ca5b8254e14277e7d75398dd",
-        "revCount": 1131964,
+        "rev": "100765ad5e9e459b223ccb6c9461ebe2d5e9106c",
+        "revCount": 1132974,
         "type": "git",
         "url": "https://github.com/NixOS/nixpkgs.git"
       },
@@ -571,11 +571,11 @@
     },
     "nixpkgs-unstable": {
       "locked": {
-        "lastModified": 1795546490,
-        "narHash": "sha256-fD1nLSQM8tFob51/thCOr49JIAIjoqybAY27/+hwZQI=",
+        "lastModified": 1795911899,
+        "narHash": "sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg=",
         "ref": "nixos-unstable",
-        "rev": "58d0d3e9d527ca7263be6a45d1f86eacdc700dab",
-        "revCount": 1129576,
+        "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+        "revCount": 1132319,
         "type": "git",
         "url": "https://github.com/NixOS/nixpkgs.git"
       },
@@ -587,32 +587,32 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1795502373,
-        "narHash": "sha256-CiSQ3/bsP5gXG2SQzOgwhqwl9MkBRhQQqJd3YmpaYL4=",
-        "ref": "nixos-26.05",
-        "rev": "5b31ff946309736077f0c4ee23bb85d0a0a1c181",
-        "revCount": 1019488,
+        "lastModified": 1795925868,
+        "narHash": "sha256-goWatB2okBx/aT52TMG8Q/0k4Jjer+90eTsmaKylD9s=",
+        "ref": "nixos-26.11",
+        "rev": "113c61690ba6e41a3ad5d24e97c0e34f87667543",
+        "revCount": 1130044,
         "type": "git",
         "url": "https://github.com/NixOS/nixpkgs.git"
       },
       "original": {
-        "ref": "nixos-26.05",
+        "ref": "nixos-26.11",
         "type": "git",
         "url": "https://github.com/NixOS/nixpkgs.git"
       }
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1793865203,
-        "narHash": "sha256-/cpdPHaySDIyCgZI6EWngiM6jK3YLUNzv1b7lTzy6Bk=",
+        "lastModified": 1793977579,
+        "narHash": "sha256-WrSODdZFVIs/Hh2NzC0bY+ROByi0bATg8WfePX8dPj8=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c56a87d8e41ce69bd2af57eb35dcc117a9dfca33",
+        "rev": "4fe25e12eb9f4c744966dd3de5a05246cf098601",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.05",
+        "ref": "nixpkgs-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -624,16 +624,16 @@
         "systems": "systems_2"
       },
       "locked": {
-        "lastModified": 1794351795,
-        "narHash": "sha256-UHEzSMFI/2M3e+tvFT+D3kHp0aAeAjb9AjVL1CEaZ3I=",
-        "ref": "nixos-26.05",
-        "rev": "1523bd93bd60b4a667510664e7863d8fe56eb128",
-        "revCount": 4593,
+        "lastModified": 1794943345,
+        "narHash": "sha256-1d33ym1V/UxX9pcNbrpG0/P8riFHE8VuVAc3T8WN52I=",
+        "ref": "main",
+        "rev": "b67578f451bd779e79ec42f8153a403421a4b266",
+        "revCount": 4794,
         "type": "git",
         "url": "https://github.com/nix-community/nixvim.git"
       },
       "original": {
-        "ref": "nixos-26.05",
+        "ref": "main",
         "type": "git",
         "url": "https://github.com/nix-community/nixvim.git"
       }
@@ -693,6 +693,7 @@
       }
     },
     "systems_2": {
+      "flake": false,
       "locked": {
         "lastModified": 1791244623,
         "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
@@ -703,6 +704,7 @@
       },
       "original": {
         "owner": "nix-systems",
+        "ref": "future-26.11",
         "repo": "default",
         "type": "github"
       }
@@ -711,11 +713,11 @@
       "flake": false,
       "locked": {
         "allRefs": true,
-        "lastModified": 1795641237,
-        "narHash": "sha256-DGikS2gkf5g6zMDk7UKUNPJeY2GlQEF2qNehquZvhfo=",
+        "lastModified": 1795977019,
+        "narHash": "sha256-hiTE4sC8kNquEemjsDCfZ3X7YwQQiMt8DbpV1x1cNDw=",
         "ref": "refs/heads/master",
-        "rev": "6c201ec5d890c649ada74bd1c1975fdf65a54d7f",
-        "revCount": 24932,
+        "rev": "3909960dbc2f25b2dda2879761afa15c016db546",
+        "revCount": 24954,
         "type": "git",
         "url": "https://github.com/vim/vim.git"
       },
