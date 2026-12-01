@@ -8,6 +8,7 @@
   buildFHSEnv,
   R,
   # Runtime libraries RStudio bundles itself but still needs patched on NixOS
+  acl,
   alsa-lib,
   at-spi2-atk,
   at-spi2-core,
@@ -49,13 +50,13 @@ let
 
   rstudio-unwrapped = stdenv.mkDerivation rec {
     pname = "rstudio-binary-unwrapped";
-    version = "2026.06.0+242";
+    version = "2026.12.0-daily+247";
 
   # Official installer-less tarball from Posit (Ubuntu 22/24 amd64)
   # SHA256 from https://dailies.rstudio.com/rstudio/latest/index.json (jammy-amd64-xcopy)
   src = fetchurl {
-    url = "https://s3.amazonaws.com/rstudio-ide-build/electron/jammy/amd64/rstudio-2026.06.0-242-amd64-debian.tar.gz";
-    sha256 = "sha256-Ejhn8nE1qZ5cNUlHMS4F5TrNc8T6QR+/sNkoZ0/bZ0U=";
+    url = "https://dl.dailies.rstudio.com/electron/jammy/amd64/rstudio-2026.12.0-daily-247-amd64-debian.tar.gz";
+    sha256 = "sha256-yw5Yqivuqc3qSyS+QJm0Eoxg4JCEuJoJTKmfz/YrtxI=";
   };
 
   nativeBuildInputs = [
@@ -64,6 +65,7 @@ let
   ];
 
   buildInputs = [
+    acl
     alsa-lib
     at-spi2-atk
     at-spi2-core

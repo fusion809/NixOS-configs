@@ -103,8 +103,9 @@ in
 (pkgs.symlinkJoin {
   name = "r-fhs-envs";
   paths = [ r-fhs ];
-}).overrideAttrs (_: {
-  passthru = {
-    inherit commonPkgs extraBwrapArgs;
-  };
-})
+}).overrideAttrs
+  (_: {
+    passthru = {
+      inherit commonPkgs extraBwrapArgs;
+    };
+  })

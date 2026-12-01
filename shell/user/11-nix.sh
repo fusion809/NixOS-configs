@@ -86,7 +86,49 @@ function nixfrb {
   sed -i -e "2s|.*||g" $HOME/.cache/update
 }
 
+function update_rstudio {
+  local rstudio_nix="$NIXCFG/nixpkgs/rstudio-binary/default.nix"
+  if [[ ! -f "$rstudio_nix" ]]; then
+    return 0
+  fi
+
+  local json
+  if ! json=$(curl -fsSL "https://dailies.rstudio.com/rstudio/latest/index.json"); then
+    echo "Warning: failed to fetch RStudio manifest; skipping rstudio-binary update." >&2
+    return 0
+  fi
+
+  local info new_ver new_url hex_sha sri_sha cur_ver
+  info=$(printf '%s' "$json" | jq -r '.products.electron.platforms."jammy-amd64-xcopy" | "\(.version)\t\(.link)\t\(.sha256)"')
+  if [[ -z "$info" || "$info" == "null"* ]]; then
+    echo "Warning: could not parse RStudio manifest; skipping rstudio-binary update." >&2
+    return 0
+  fi
+
+  IFS=$'\t' read -r new_ver new_url hex_sha <<< "$info"
+  cur_ver=$(sed -nE 's/^[[:space:]]*version = "([^"]+)";/\1/p' "$rstudio_nix" | head -n 1)
+
+  if [[ "$cur_ver" == "$new_ver" ]]; then
+    echo "rstudio-binary is already up to date ($cur_ver)."
+    return 0
+  fi
+
+  sri_sha=$(nix hash convert --hash-algo sha256 --to sri "$hex_sha") || return 1
+
+  python3 - "$rstudio_nix" "$new_ver" "$new_url" "$sri_sha" <<'PY'
+import re, sys
+path, ver, url, sha = sys.argv[1:5]
+text = open(path, "r", encoding="utf-8").read()
+text = re.sub(r'(^\s*version\s*=\s*)"[^"]*";', rf'\1"{ver}";', text, count=1, flags=re.M)
+text = re.sub(r'(^\s*url\s*=\s*)"[^"]*";', rf'\1"{url}";', text, count=1, flags=re.M)
+text = re.sub(r'(^\s*sha256\s*=\s*)"[^"]*";', rf'\1"{sha}";', text, count=1, flags=re.M)
+open(path, "w", encoding="utf-8").write(text)
+PY
+  echo "Updated rstudio-binary: $cur_ver -> $new_ver"
+}
+
 function nixfu {
+  update_rstudio
   nix flake update --flake "$NIXCFG/nix"
 }
 
@@ -97,10 +139,10 @@ function nixlg {
 
 function nixrsu {
   nixfu
-  if [[ $(git -C $NIXCFG diff nix/flake.lock | wc -l) > 0 ]]; then
+  if [[ $(git -C $NIXCFG diff nix/flake.lock nixpkgs/rstudio-binary/default.nix | wc -l) -gt 0 ]]; then
     nixfrb
   else
-    echo "flake.lock has not been updated, so no updates available."
+    echo "flake.lock and rstudio-binary have not been updated, so no updates available."
   fi
 }
 
