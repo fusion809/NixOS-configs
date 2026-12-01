@@ -1,9 +1,11 @@
 {
   lib,
+  pkgs,
   stdenv,
   fetchurl,
   autoPatchelfHook,
   makeWrapper,
+  buildFHSEnv,
   R,
   # Runtime libraries RStudio bundles itself but still needs patched on NixOS
   alsa-lib,
@@ -42,9 +44,12 @@
   zlib,
 }:
 
-stdenv.mkDerivation rec {
-  pname = "rstudio-binary";
-  version = "2026.06.0+242";
+let
+  rFhs = import ../../nix/r-fhs-env.nix { inherit pkgs; };
+
+  rstudio-unwrapped = stdenv.mkDerivation rec {
+    pname = "rstudio-binary-unwrapped";
+    version = "2026.06.0+242";
 
   # Official installer-less tarball from Posit (Ubuntu 22/24 amd64)
   # SHA256 from https://dailies.rstudio.com/rstudio/latest/index.json (jammy-amd64-xcopy)
@@ -109,10 +114,8 @@ stdenv.mkDerivation rec {
 
     cp -r ./* $out/opt/rstudio/
 
-    # Make the RStudio binary aware of R
+    # Wrap with runtime library paths; RSTUDIO_WHICH_R and FHS paths are provided by buildFHSEnv
     makeWrapper $out/opt/rstudio/rstudio $out/bin/rstudio \
-      --set RSTUDIO_WHICH_R "${R}/bin/R" \
-      --prefix PATH : "${R}/bin" \
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}"
 
     # Desktop entry
@@ -151,4 +154,32 @@ EOF
     platforms = [ "x86_64-linux" ];
     mainProgram = "rstudio";
   };
+};
+in
+buildFHSEnv {
+  name = "rstudio";
+
+  targetPkgs =
+    p:
+    (rFhs.commonPkgs p)
+    ++ rstudio-unwrapped.buildInputs;
+
+  extraBwrapArgs = rFhs.extraBwrapArgs;
+
+  profile = ''
+    export RSTUDIO_WHICH_R="/usr/bin/R"
+    export PKG_CONFIG_PATH="/usr/lib/pkgconfig:/usr/share/pkgconfig''${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+  '';
+
+  runScript = "${rstudio-unwrapped}/bin/rstudio";
+
+  extraInstallCommands = ''
+    mkdir -p $out/share/applications $out/share/icons
+    cp -r ${rstudio-unwrapped}/share/icons/. $out/share/icons/
+    sed "s|Exec=${rstudio-unwrapped}/bin/rstudio|Exec=$out/bin/rstudio|g" \
+      ${rstudio-unwrapped}/share/applications/rstudio.desktop \
+      > $out/share/applications/rstudio.desktop
+  '';
+
+  meta = rstudio-unwrapped.meta;
 }

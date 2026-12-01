@@ -9,9 +9,17 @@ let
 
       # R package compilation tools
       gcc
+      gfortran
       gnumake
+      binutils
       cmake
       pkg-config
+      which
+      gnutar
+      gzip
+      unzip
+      git
+      pandoc
 
       # Missing dependencies reported by user
       cargo
@@ -36,6 +44,8 @@ let
       harfbuzz.dev
       fribidi
       fribidi.dev
+      cairo
+      cairo.dev
       libpng
       libpng.dev
       libjpeg
@@ -54,24 +64,47 @@ let
       icu.dev
       libx11
       libx11.dev
+      libxt
+      libxt.dev
+      libgit2
+      libgit2.dev
+      sqlite
+      sqlite.dev
+      gmp
+      gmp.dev
+      mpfr
+      mpfr.dev
+      gsl
+      gsl.dev
+      unixodbc
+      eigen
     ];
+
+  extraBwrapArgs = [
+    "--bind-try"
+    "/data"
+    "/data"
+    "--bind-try"
+    "/arch"
+    "/arch"
+  ];
 
   r-fhs = pkgs.buildFHSEnv {
     name = "R";
     targetPkgs = commonPkgs;
-    extraBwrapArgs = [
-      "--bind-try"
-      "/data"
-      "/data"
-      "--bind-try"
-      "/arch"
-      "/arch"
-    ];
+    inherit extraBwrapArgs;
+    profile = ''
+      export PKG_CONFIG_PATH="/usr/lib/pkgconfig:/usr/share/pkgconfig''${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+    '';
     runScript = "R";
   };
 
 in
-pkgs.symlinkJoin {
+(pkgs.symlinkJoin {
   name = "r-fhs-envs";
   paths = [ r-fhs ];
-}
+}).overrideAttrs (_: {
+  passthru = {
+    inherit commonPkgs extraBwrapArgs;
+  };
+})
