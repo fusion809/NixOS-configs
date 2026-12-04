@@ -50,13 +50,13 @@ let
 
   rstudio-unwrapped = stdenv.mkDerivation rec {
     pname = "rstudio-binary-unwrapped";
-    version = "2026.12.0-daily+247";
+    version = "2026.12.0-daily+276";
 
   # Official installer-less tarball from Posit (Ubuntu 22/24 amd64)
   # SHA256 from https://dailies.rstudio.com/rstudio/latest/index.json (jammy-amd64-xcopy)
   src = fetchurl {
-    url = "https://dl.dailies.rstudio.com/electron/jammy/amd64/rstudio-2026.12.0-daily-247-amd64-debian.tar.gz";
-    sha256 = "sha256-yw5Yqivuqc3qSyS+QJm0Eoxg4JCEuJoJTKmfz/YrtxI=";
+    url = "https://dl.dailies.rstudio.com/electron/jammy/amd64/rstudio-2026.12.0-daily-276-amd64-debian.tar.gz";
+    sha256 = "sha256-cRsAisJLr/x6zqp0aTz+IC6rrB2Kv8gQ0OwLSJwb/Qk=";
   };
 
   nativeBuildInputs = [

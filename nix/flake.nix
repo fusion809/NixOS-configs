@@ -3,8 +3,7 @@
 {
   inputs = {
     home-manager = {
-      # Home Manager has not cut a release-26.11 branch yet.
-      url = "git+https://github.com/nix-community/home-manager.git?ref=master";
+      url = "git+https://github.com/nix-community/home-manager.git?ref=release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # nixpkgs
